@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy &amp; Security — AccessOps for monday.com</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          AccessOps <span class="brand-badge">for monday.com</span>
+        </a>
+        <div class="nav-links">
+          <a href="./index.html">Overview</a>
+          <a href="./privacy.html" aria-current="page">Privacy &amp; Security</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <h1>Privacy Policy &amp; Security</h1>
+      <p class="meta">Effective date: December 28, 2026 · Publisher: Cadance · Contact: <a href="mailto:support@cadanceops.com">support@cadanceops.com</a></p>
+
+      <div class="callout">
+        <strong>Summary:</strong> AccessOps does not operate an external backend database and does not store, sell, or
+        share any monday.com workspace data or personally identifiable information (PII) outside monday.com.
+      </div>
+
+      <h2>1. Architecture &amp; Hosting</h2>
+      <p>
+        AccessOps is a client-side React application built with TypeScript and monday.com's official Vibe Design System.
+        The compiled static bundle is hosted directly on <strong>monday code</strong> over HTTPS (TLS 1.2+ with HSTS).
+        All API requests run directly from the authenticated user's browser to monday.com's GraphQL API using Seamless
+        Authentication via <code>monday-sdk-js</code>.
+      </p>
+
+      <h2>2. Data Accessed (In-Memory Only)</h2>
+      <p>When you open AccessOps inside monday.com, the app reads the following data solely in browser memory to render tables and generate user-initiated CSV downloads:</p>
+      <ul>
+        <li><strong>Users:</strong> ID, name, email address, role flags (<code>is_admin</code>, <code>is_guest</code>, <code>is_view_only</code>), and <code>enabled</code> status.</li>
+        <li><strong>Workspaces &amp; Boards:</strong> ID, name, visibility (<code>board_kind</code>), permissions, owners, subscribers, and column definitions.</li>
+        <li><strong>Board Activity Logs:</strong> Activity timestamps, actor user ID, event type, item name, column title, and previous/new values for the board selected by the user.</li>
+      </ul>
+      <p>
+        None of this data is written to any external server, external database, analytics service, or browser persistent
+        storage. Closing or refreshing the view clears all in-memory data immediately.
+      </p>
+
+      <h2>3. Authentication, Tokens &amp; Cookies</h2>
+      <ul>
+        <li><strong>No stored OAuth tokens:</strong> AccessOps uses monday.com Seamless Authentication inside the monday.com iframe and never stores access tokens or secrets in a repository or external server.</li>
+        <li><strong>No tracking cookies:</strong> AccessOps does not set third-party advertising, tracking, or cross-site cookies.</li>
+        <li><strong>CSV formula-injection protection:</strong> All user-initiated CSV exports neutralize leading formula characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, carriage return) before download.</li>
+      </ul>
+
+      <h2>4. Data Retention &amp; App Uninstallation</h2>
+      <p>
+        Because AccessOps stores zero end-user data or metadata outside monday.com, uninstalling or de-authorizing the
+        app in monday.com immediately terminates all access to your account data. There is no residual external data to
+        purge, satisfying monday.com's 10-day post-uninstall deletion requirement automatically.
+      </p>
+
+      <h2>5. Billing Data</h2>
+      <p>
+        All subscriptions, 14-day free trials, invoices, and payments are processed exclusively through
+        <strong>monday.com native monetization</strong>. AccessOps only reads your active subscription status from the
+        monday.com SDK context and never receives payment card details.
+      </p>
+
+      <h2>6. GDPR, CCPA &amp; Contact</h2>
+      <p>
+        If you have questions about data handling, security reviews, or compliance documentation for your organization,
+        contact <a href="mailto:support@cadanceops.com">support@cadanceops.com</a>. We respond within 2 business days.
+      </p>
+    </main>
+
+    <footer class="footer">
+      Published by Cadance ·
+      <a href="./index.html">Overview</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./support.html">Support</a>
+    </footer>
+  </body>
+</html>

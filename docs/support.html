@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support — AccessOps for monday.com</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          AccessOps <span class="brand-badge">for monday.com</span>
+        </a>
+        <div class="nav-links">
+          <a href="./index.html">Overview</a>
+          <a href="./privacy.html">Privacy &amp; Security</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./support.html" aria-current="page">Support</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <h1>Support &amp; Troubleshooting</h1>
+      <p class="lead">
+        Need help configuring AccessOps, exporting compliance logs, or troubleshooting a workspace scan? Reach out
+        directly and we will reply within <strong>2 business days</strong>.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Email Support</h3>
+          <p>
+            <a href="mailto:support@cadanceops.com">support@cadanceops.com</a><br />
+            Response SLA: within 2 business days (Monday–Friday).
+          </p>
+        </div>
+        <div class="card">
+          <h3>Bug Reports &amp; Feature Requests</h3>
+          <p>
+            Include your monday.com plan tier (Standard, Pro, or Enterprise), browser version, and a screenshot of any
+            error banner (never share API tokens or sensitive board data).
+          </p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why can't AccessOps revoke a user from a board where they are a Board Owner?</h3>
+      <p>
+        monday.com requires every board to retain at least one owner, and removing an owner can break board permissions
+        or automations. AccessOps intentionally skips Board Owners in Safe Bulk Offboard so you can transfer ownership
+        in monday.com first.
+      </p>
+
+      <h3>Why do I see a rate-limit or complexity pause on large accounts?</h3>
+      <p>
+        AccessOps automatically retries with backoff when monday.com's GraphQL API returns a complexity or
+        <code>429</code> rate-limit response. On workspaces with hundreds of boards, allow a few extra seconds for the
+        initial scan to finish.
+      </p>
+
+      <h3>Does AccessOps work in Dark Mode?</h3>
+      <p>
+        Yes. AccessOps listens to monday.com's live theme context and automatically adapts across Light, Dark, Black,
+        and Hacker themes using monday.com's Vibe Design System tokens.
+      </p>
+
+      <h3>How do I upgrade, cancel, or change my subscription?</h3>
+      <p>
+        Click <strong>View plans</strong> or <strong>Choose plan</strong> inside AccessOps, or navigate to
+        <strong>Apps &rarr; Manage Apps &rarr; AccessOps</strong> in your monday.com account settings.
+      </p>
+    </main>
+
+    <footer class="footer">
+      Published by Cadance ·
+      <a href="./index.html">Overview</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+    </footer>
+  </body>
+</html>

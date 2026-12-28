@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AccessOps for monday.com — Board Permissions, Guest Audits &amp; Change Logs</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          AccessOps <span class="brand-badge">for monday.com</span>
+        </a>
+        <div class="nav-links">
+          <a href="./index.html" aria-current="page">Overview</a>
+          <a href="./privacy.html">Privacy &amp; Security</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <span class="pill">Hosted on monday code · Zero external data storage</span>
+      <h1>Board, Guest &amp; Column Change-Log Auditor for monday.com</h1>
+      <p class="lead">
+        AccessOps gives monday.com Standard and Pro administrators a unified view of who can access every board, safe
+        bulk offboarding with Board Owner protection, and structured column change logs—without storing any workspace
+        data outside monday.com.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>1. Access Matrix &amp; SOC 2 CSV</h3>
+          <p>
+            Inspect every active user, external guest, and disabled account across workspaces and boards. Filter by
+            role, board visibility (public, private, shareable), or workspace, and export formula-safe CSV reports.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Safe Bulk Offboard</h3>
+          <p>
+            Select a departed member or external guest, preview every board they subscribe to, and revoke access in one
+            audited pass. Board Owners are automatically protected, and execution requires typing <code>REVOKE</code>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Column Change Audit</h3>
+          <p>
+            Parse board activity logs into clean <strong>Previous &rarr; New</strong> column diffs by actor, item, and
+            timestamp, then export audit-ready CSV logs for internal reviews.
+          </p>
+        </div>
+      </div>
+
+      <h2>Security-First Architecture</h2>
+      <div class="callout">
+        <strong>Zero external backend or database:</strong> AccessOps is a 100% client-side static application hosted on
+        <code>monday code</code>. It authenticates seamlessly via the official <code>monday-sdk-js</code> inside your
+        monday.com session and never transmits or stores your board data, user emails, or tokens on third-party servers.
+      </div>
+
+      <h2>Required OAuth Permissions</h2>
+      <p>AccessOps requests only the minimum scopes needed for permission auditing and subscriber offboarding:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Scope</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>boards:read</code></td>
+            <td>Reads board metadata, owners, subscribers, columns, and board activity logs.</td>
+          </tr>
+          <tr>
+            <td><code>boards:write</code></td>
+            <td>Removes board subscribers only when an admin explicitly confirms Safe Bulk Offboard.</td>
+          </tr>
+          <tr>
+            <td><code>users:read</code></td>
+            <td>Resolves user roles (admin, member, guest, viewer) and enabled/disabled account status.</td>
+          </tr>
+          <tr>
+            <td><code>workspaces:read</code></td>
+            <td>Maps boards to their workspace names for workspace-level filtering.</td>
+          </tr>
+          <tr>
+            <td><code>account:read</code></td>
+            <td>Reads basic account context for workspace scoping inside monday.com.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Quick Start</h2>
+      <ol>
+        <li>Install <strong>AccessOps</strong> from the monday.com Apps Marketplace (includes a 14-day free trial).</li>
+        <li>Add the AccessOps view to any board or workspace dashboard.</li>
+        <li>Review guest and disabled-user exposure in <strong>Access Matrix</strong>, or switch to <strong>Safe Bulk Offboard</strong> and <strong>Column Change Audit</strong>.</li>
+      </ol>
+    </main>
+
+    <footer class="footer">
+      Published by Cadance ·
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./support.html">Support</a>
+    </footer>
+  </body>
+</html>

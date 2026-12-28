@@ -1,0 +1,453 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--primary-background-color);
+  color: var(--primary-text-color);
+  font-family: var(--font-family, "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ao-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+.ao-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ui-border-color);
+}
+
+.ao-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ao-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-selected-color);
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.ao-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-title {
+  margin: 0;
+  font-size: 18px !important;
+  line-height: 24px !important;
+}
+
+.ao-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-alert-spacer {
+  margin-top: 12px;
+}
+
+/* Restrained horizontal summary strip (zero puffy cards) */
+.ao-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 16px;
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+  overflow: hidden;
+}
+
+.ao-summary-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 16px;
+  border: none;
+  border-right: 1px solid var(--ui-border-color);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.ao-summary-cell:last-child {
+  border-right: none;
+}
+
+.ao-summary-cell:hover {
+  background-color: var(--primary-background-hover-color);
+}
+
+.ao-summary-cell.is-active {
+  background-color: var(--primary-selected-color);
+}
+
+.ao-summary-label {
+  font-size: 12px !important;
+}
+
+.ao-summary-value {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-text-color);
+}
+
+.ao-summary-value.tone-warn {
+  color: #b45309;
+}
+
+.dark-app-theme .ao-summary-value.tone-warn,
+.black-app-theme .ao-summary-value.tone-warn,
+.hacker_theme-app-theme .ao-summary-value.tone-warn {
+  color: var(--warning-color);
+}
+
+.ao-summary-value.tone-danger {
+  color: var(--negative-color);
+}
+
+.ao-workspace {
+  margin-top: 18px;
+}
+
+.ao-tabs-bar {
+  margin-bottom: 16px;
+}
+
+.ao-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ao-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-search-box {
+  flex: 1 1 240px;
+  min-width: 220px;
+}
+
+.ao-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-dropdown-wrap {
+  width: 158px;
+}
+
+.ao-user-select-wrap {
+  flex: 1 1 320px;
+  max-width: 440px;
+}
+
+.ao-board-select-wrap {
+  width: 360px;
+  max-width: 100%;
+}
+
+.ao-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ao-row-count {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp enterprise table using Vibe tokens */
+.ao-table-container {
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--primary-background-color);
+  overflow-x: auto;
+}
+
+.ao-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ao-table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary-text-color);
+  background-color: var(--secondary-background-color);
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--ui-border-color);
+  white-space: nowrap;
+}
+
+.ao-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--layout-border-color);
+  vertical-align: middle;
+  color: var(--primary-text-color);
+}
+
+.ao-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ao-table tbody tr:hover {
+  background-color: var(--primary-background-hover-color);
+}
+
+.ao-table tbody tr.is-selected {
+  background-color: var(--primary-selected-color);
+}
+
+.ao-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ao-user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.ao-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ao-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ao-muted-icon {
+  color: var(--icon-color);
+  flex-shrink: 0;
+}
+
+.ao-cap {
+  text-transform: capitalize;
+}
+
+.ao-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.ao-empty-bordered {
+  border: 1px dashed var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+}
+
+/* Dry-run confirmation strip */
+.ao-dryrun-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ui-border-color);
+  border-left: 3px solid var(--negative-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+}
+
+.ao-dryrun-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ao-dryrun-copy code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--primary-background-color);
+  border: 1px solid var(--ui-border-color);
+}
+
+.ao-dryrun-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-confirm-input {
+  width: 148px;
+}
+
+/* Outcomes log */
+.ao-outcomes {
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+  padding: 12px 16px;
+}
+
+.ao-outcomes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ao-outcomes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ao-outcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--layout-border-color);
+}
+
+/* Monospace & diff pills */
+.ao-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--secondary-text-color);
+  white-space: nowrap;
+}
+
+.ao-diff-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ao-diff-old {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  background-color: var(--negative-color-selected);
+  color: var(--primary-text-color);
+  text-decoration: line-through;
+}
+
+.ao-diff-arrow {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+}
+
+.ao-diff-new {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--positive-color-selected);
+  color: var(--primary-text-color);
+}
+
+/* Subscription banner & pro gate */
+.ao-sub-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+}
+
+.ao-sub-banner.is-trial {
+  border-left: 3px solid var(--primary-color);
+}
+
+.ao-sub-banner.is-expired {
+  border-left: 3px solid var(--negative-color);
+}
+
+.ao-sub-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 320px;
+}
+
+.ao-sub-banner-icon {
+  color: var(--icon-color);
+  flex-shrink: 0;
+}
+
+.ao-pro-gate {
+  gap: 10px;
+  padding: 44px 20px;
+}
+
+.ao-pro-gate-desc {
+  max-width: 480px;
+}
+
+@media (max-width: 820px) {
+  .ao-shell {
+    padding: 14px 16px 24px;
+  }
+  .ao-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ao-summary-cell {
+    border-bottom: 1px solid var(--ui-border-color);
+  }
+  .ao-toolbar-right {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
