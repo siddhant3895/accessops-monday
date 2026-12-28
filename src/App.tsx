@@ -13,7 +13,7 @@ import {
   TabsContext,
   Text
 } from "@vibe/core";
-import { Activity, Delete, Moon, Retry, Security, Sun, Team } from "@vibe/icons";
+import { Activity, Delete, Moon, Retry, Security, Sun, Team, Wand } from "@vibe/icons";
 import {
   AccessMatrixRow,
   ActivityLogRow,
@@ -31,6 +31,7 @@ import { SummaryStrip } from "./components/SummaryStrip";
 import { AccessMatrixView } from "./components/AccessMatrixView";
 import { BulkOffboardView } from "./components/BulkOffboardView";
 import { ColumnAuditView } from "./components/ColumnAuditView";
+import { AiAuditCopilotView } from "./components/AiAuditCopilotView";
 import { ProGateCard, SubscriptionBanner } from "./components/SubscriptionBanner";
 
 function resolveUserRole(user?: MondayUser, fallbackGuest?: boolean, fallbackAdmin?: boolean): UserRole {
@@ -47,6 +48,7 @@ export default function App() {
     const t = new URLSearchParams(window.location.search).get("tab");
     if (t === "revoke") return 1;
     if (t === "audit") return 2;
+    if (t === "ai") return 3;
     return 0;
   });
 
@@ -451,6 +453,7 @@ export default function App() {
               <Tab icon={Team}>{`Access Matrix (${filteredMatrix.length})`}</Tab>
               <Tab icon={Delete}>Safe Bulk Offboard</Tab>
               <Tab icon={Activity}>Column Change Audit</Tab>
+              <Tab icon={Wand}>AI Security Brief</Tab>
             </TabList>
           </div>
 
@@ -522,6 +525,18 @@ export default function App() {
                 <ProGateCard
                   featureName="Column Change Audit"
                   description="Inspect structured Previous → New column diffs from board activity logs and export audit-ready CSVs for compliance reviews."
+                  onUpgrade={() => void openPlanSelection()}
+                />
+              )}
+            </TabPanel>
+
+            <TabPanel>
+              {subscription.canUseProFeatures ? (
+                <AiAuditCopilotView rows={matrixRows} boards={boards} users={users} logs={auditLogs} />
+              ) : (
+                <ProGateCard
+                  featureName="AI Security Brief & Audit Copilot"
+                  description="Generate automated workspace exposure scores, prioritized security findings, and natural-language governance answers with optional BYOK Gemini or OpenAI models."
                   onUpgrade={() => void openPlanSelection()}
                 />
               )}

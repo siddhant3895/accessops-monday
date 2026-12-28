@@ -435,6 +435,98 @@ body {
   max-width: 480px;
 }
 
+/* AI Security Brief & Copilot */
+.ao-ai-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+}
+
+.ao-ai-score-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ao-ai-copilot-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--secondary-background-color);
+}
+
+.ao-ai-copilot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ao-ai-provider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-provider-select-wrap {
+  width: 260px;
+}
+
+.ao-apikey-wrap {
+  width: 260px;
+}
+
+.ao-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ao-prompt-chip {
+  border: 1px solid var(--ui-border-color);
+  border-radius: 999px;
+  background-color: var(--primary-background-color);
+  color: var(--primary-text-color);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ao-prompt-chip:hover:not(:disabled) {
+  background-color: var(--primary-selected-color);
+  border-color: var(--primary-color);
+}
+
+.ao-ai-answer {
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border-color);
+  border-radius: 6px;
+  background-color: var(--primary-background-color);
+}
+
+.ao-ai-answer-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--primary-text-color);
+}
+
 @media (max-width: 820px) {
   .ao-shell {
     padding: 14px 16px 24px;
