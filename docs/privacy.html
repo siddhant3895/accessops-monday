@@ -27,31 +27,30 @@
       <p class="meta">Effective date: December 28, 2026 · Publisher: Cadance · Contact: <a href="mailto:support@cadanceops.com">support@cadanceops.com</a></p>
 
       <div class="callout">
-        <strong>Summary:</strong> AccessOps does not operate an external backend database and does not store, sell, or
-        share any monday.com workspace data or personally identifiable information (PII) outside monday.com.
+        <strong>Summary:</strong> The default audit runs in your browser. Optional external Q&amp;A sends workspace details to your selected AI provider when you ask a question.
       </div>
 
       <h2>1. Architecture &amp; Hosting</h2>
       <p>
         AccessOps is a client-side React application built with TypeScript and monday.com's official Vibe Design System.
         The compiled static bundle is hosted directly on <strong>monday code</strong> over HTTPS (TLS 1.2+ with HSTS).
-        All API requests run directly from the authenticated user's browser to monday.com's GraphQL API using Seamless
+        Workspace API requests run directly from the authenticated user's browser to monday.com's GraphQL API using Seamless
         Authentication via <code>monday-sdk-js</code>.
       </p>
 
       <h2>2. Data Accessed (In-Memory Only)</h2>
       <p>When you open AccessOps inside monday.com, the app reads the following data solely in browser memory to render tables and generate user-initiated CSV downloads:</p>
       <ul>
-        <li><strong>Users:</strong> ID, name, email address, role flags (<code>is_admin</code>, <code>is_guest</code>, <code>is_view_only</code>), and <code>enabled</code> status.</li>
+        <li><strong>Users:</strong> ID, name, email address, role (<code>kind</code>) and account <code>status</code>.</li>
         <li><strong>Workspaces &amp; Boards:</strong> ID, name, visibility (<code>board_kind</code>), permissions, owners, subscribers, and column definitions.</li>
         <li><strong>Board Activity Logs:</strong> Activity timestamps, actor user ID, event type, item name, column title, and previous/new values for the board selected by the user.</li>
       </ul>
       <p>
-        None of this data is written to any external server, external database, analytics service, or browser persistent
-        storage. Closing or refreshing the view clears all in-memory data immediately. The built-in AI Security Brief
-        and local Audit Copilot run 100% client-side with zero data egress; if an administrator explicitly selects
-        optional BYOK mode (Google Gemini or OpenAI), the API key stays in browser memory only and prompts are sent
-        directly from the user's browser to the selected provider.
+        The built-in Security Brief and local answers run in your browser. If you select Gemini or OpenAI and
+        submit a question or suggested prompt, your browser sends your provider key for authentication, the question,
+        the security brief and up to 60 access rows to that provider. Rows include user and board names, roles,
+        account status, board visibility and access levels. AccessOps keeps the key in memory and clears it when
+        you reload the view. The provider's terms govern its processing and retention.
       </p>
 
       <h2>3. Authentication, Tokens &amp; Cookies</h2>
@@ -63,9 +62,9 @@
 
       <h2>4. Data Retention &amp; App Uninstallation</h2>
       <p>
-        Because AccessOps stores zero end-user data or metadata outside monday.com, uninstalling or de-authorizing the
-        app in monday.com immediately terminates all access to your account data. There is no residual external data to
-        purge, satisfying monday.com's 10-day post-uninstall deletion requirement automatically.
+        AccessOps has no publisher-operated customer database. Uninstalling the app revokes its workspace access.
+        Downloaded reports remain on your device. Requests previously sent to an optional provider are subject
+        to that provider's retention and deletion policies.
       </p>
 
       <h2>5. Billing Data</h2>
